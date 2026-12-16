@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gamepad → keyboard mapping</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #f6f6f3; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #d8d8d2;
+    --body: #e9e9e4; --body-edge: #b9b9b1; --btn: #ffffff;
+    --key: #0b5fff; --key-bg: #e8f0ff; --mouse: #0f8a5f; --mouse-bg: #e2f6ee;
+    --combo: #b4540a; --combo-bg: #fdf0e1; --none: #9a9a93;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514; --card: #1f1f1d; --ink: #f1f1ec; --muted: #a2a29a; --line: #3a3a36;
+      --body: #2c2c29; --body-edge: #55554f; --btn: #3a3a36;
+      --key: #7fb0ff; --key-bg: #1b2a44; --mouse: #5fd6a4; --mouse-bg: #11322a;
+      --combo: #ffb066; --combo-bg: #3a2814; --none: #77776f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 20px 48px; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+          padding: 18px 18px 8px; margin-bottom: 18px; }
+  .card h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+             color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: inherit; fill: var(--ink); }
+  .body { fill: var(--body); stroke: var(--body-edge); stroke-width: 2; }
+  .part { fill: var(--btn); stroke: var(--body-edge); stroke-width: 2; }
+  .lead { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+  .dot { fill: var(--muted); }
+  .name { font-size: 12px; fill: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .act { font-size: 15px; font-weight: 650; }
+  .act.key { fill: var(--key); } .act.mouse { fill: var(--mouse); }
+  .act.combo { fill: var(--combo); } .act.none { fill: var(--none); font-weight: 500; }
+  .glyph { font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central; fill: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 10px; }
+  td, th { text-align: left; padding: 7px 8px; border-top: 1px solid var(--line); font-size: 14px; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; border-top: 0; }
+  .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+  .tag.key { background: var(--key-bg); color: var(--key); }
+  .tag.mouse { background: var(--mouse-bg); color: var(--mouse); }
+  .tag.combo { background: var(--combo-bg); color: var(--combo); }
+  .tag.none { color: var(--none); }
+  .note { color: var(--muted); font-size: 13px; margin: 6px 0 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gamepad → keyboard &amp; mouse</h1>
+  <p class="sub">Button positions are for a Nintendo-style Pro controller. Labels (A, B, X, Y) are the ones printed on the controller.</p>
+
+  <section class="card">
+    <h2>Front view</h2>
+    <svg viewBox="0 0 1000 470" role="img" aria-label="Front view of the controller with each control labelled">
+      <!-- controller body -->
+      <path class="body" d="M300 70 C340 55 380 52 420 52 L580 52 C620 52 660 55 700 70
+        C760 92 800 130 830 200 C860 270 880 340 880 385 C880 425 850 445 815 438
+        C770 430 735 400 700 360 C680 338 660 330 640 330 L360 330 C340 330 320 338 300 360
+        C265 400 230 430 185 438 C150 445 120 425 120 385 C120 340 140 270 170 200
+        C200 130 240 92 300 70 Z"/>
+
+      <!-- left stick -->
+      <circle class="part" cx="262" cy="152" r="38"/>
+      <circle class="part" cx="262" cy="152" r="22"/>
+      <!-- d-pad -->
+      <g class="part">
+        <rect x="334" y="228" width="26" height="82" rx="6"/>
+        <rect x="306" y="256" width="82" height="26" rx="6"/>
+      </g>
+      <!-- right stick -->
+      <circle class="part" cx="640" cy="258" r="38"/>
+      <circle class="part" cx="640" cy="258" r="22"/>
+      <!-- face buttons -->
+      <circle class="part" cx="738" cy="104" r="19"/><text class="glyph" x="738" y="104">X</text>
+      <circle class="part" cx="738" cy="184" r="19"/><text class="glyph" x="738" y="184">B</text>
+      <circle class="part" cx="698" cy="144" r="19"/><text class="glyph" x="698" y="144">Y</text>
+      <circle class="part" cx="778" cy="144" r="19"/><text class="glyph" x="778" y="144">A</text>
+      <!-- minus / plus -->
+      <circle class="part" cx="440" cy="110" r="13"/><text class="glyph" x="440" y="110">−</text>
+      <circle class="part" cx="560" cy="110" r="13"/><text class="glyph" x="560" y="110">+</text>
+      <!-- capture / home -->
+      <rect class="part" x="428" y="168" width="24" height="24" rx="5"/>
+      <circle class="part" cx="560" cy="180" r="13"/>
+
+      <!-- Left side callouts -->
+      <path class="lead" d="M224 138 L120 90 L72 90"/><circle class="dot" cx="224" cy="138" r="3.5"/>
+      <text class="name" x="20" y="80">Left stick</text><text class="act mouse" x="20" y="102">Move mouse</text>
+
+      <path class="lead" d="M334 270 L220 270 L190 262 L72 262"/><circle class="dot" cx="334" cy="270" r="3.5"/>
+      <text class="name" x="20" y="252">D-pad</text><text class="act key" x="20" y="274">Arrow keys</text>
+
+      <path class="lead" d="M440 192 L440 262 L400 400 L72 400"/><circle class="dot" cx="440" cy="192" r="3.5"/>
+      <text class="name" x="20" y="390">Capture (picture)</text><text class="act combo" x="20" y="412">tap ⌘V · hold ⌘⌃⇧4</text>
+      <text class="name" x="20" y="430" style="text-transform:none;letter-spacing:0">paste · screenshot to clipboard</text>
+
+      <!-- Top-center callouts -->
+      <path class="lead" d="M440 97 L440 36 L400 24 L340 24"/><circle class="dot" cx="440" cy="97" r="3.5"/>
+      <text class="name" x="250" y="16" text-anchor="end">Minus (−)</text>
+      <text class="act combo" x="332" y="40" text-anchor="end">Voice (Right Ctrl)</text>
+      <text class="name" x="332" y="58" text-anchor="end" style="text-transform:none;letter-spacing:0">hold to talk to Whisper Flow</text>
+
+      <path class="lead" d="M560 97 L560 36 L600 24 L660 24"/><circle class="dot" cx="560" cy="97" r="3.5"/>
+      <text class="name" x="668" y="16">Plus (+)</text><text class="act key" x="668" y="40">Enter</text>
+
+      <!-- Right side callouts -->
+      <path class="lead" d="M738 85 L738 40 L780 28 L810 28"/><circle class="dot" cx="738" cy="85" r="3.5"/>
+      <text class="name" x="820" y="22">X (top button)</text><text class="act key" x="820" y="44">Copy ⌘C · hold: Cut ⌘X</text>
+
+      <path class="lead" d="M796 150 L880 150 L900 150"/><circle class="dot" cx="796" cy="150" r="3.5"/>
+      <text class="name" x="808" y="130">A (right button)</text><text class="act mouse" x="808" y="176">Left click</text>
+
+      <path class="lead" d="M752 192 L830 232 L860 232"/><circle class="dot" cx="752" cy="192" r="3.5"/>
+      <text class="name" x="808" y="222">B (bottom button)</text><text class="act key" x="808" y="244">Backspace</text>
+
+
+      <path class="lead" d="M678 258 L780 306 L810 306"/><circle class="dot" cx="678" cy="258" r="3.5"/>
+      <text class="name" x="808" y="296">Right stick</text><text class="act mouse" x="808" y="318">Scroll</text>
+
+      <path class="lead" d="M572 190 L612 400 L808 400"/><circle class="dot" cx="572" cy="190" r="3.5"/>
+      <text class="name" x="808" y="390">Y (left) = Space · hold: Emoji</text><text class="act key" x="808" y="412">Home, stick clicks: see lists</text>
+    </svg>
+  </section>
+
+  <section class="card">
+    <h2>Top view (shoulder buttons)</h2>
+    <svg viewBox="0 0 1000 270" role="img" aria-label="Top view of the controller showing the shoulder buttons and triggers">
+      <!-- body seen from above -->
+      <rect class="body" x="170" y="120" width="660" height="70" rx="24"/>
+      <!-- left: ZL behind, L in front -->
+      <path class="part" d="M190 120 L190 92 Q190 62 232 62 L380 62 Q410 62 410 90 L410 120 Z"/>
+      <text class="glyph" x="300" y="94">ZL</text>
+      <rect class="part" x="190" y="124" width="220" height="34" rx="14"/>
+      <text class="glyph" x="300" y="141">L</text>
+      <!-- right: ZR behind, R in front -->
+      <path class="part" d="M810 120 L810 92 Q810 62 768 62 L620 62 Q590 62 590 90 L590 120 Z"/>
+      <text class="glyph" x="700" y="94">ZR</text>
+      <rect class="part" x="590" y="124" width="220" height="34" rx="14"/>
+      <text class="glyph" x="700" y="141">R</text>
+      <text class="name" x="500" y="162" text-anchor="middle" style="text-transform:none;letter-spacing:0">(top edge, looking down)</text>
+
+      <!-- callouts: left -->
+      <path class="lead" d="M250 62 L250 40 L60 40" /><circle class="dot" cx="250" cy="62" r="3.5"/>
+      <text class="name" x="20" y="28">ZL — left trigger</text>
+      <text class="act key" x="20" y="58">Tab</text>
+
+      <path class="lead" d="M240 158 L240 214 L60 214"/><circle class="dot" cx="240" cy="158" r="3.5"/>
+      <text class="name" x="20" y="204">L — left bumper</text><text class="act key" x="20" y="236">Shift</text>
+
+      <!-- callouts: right -->
+      <path class="lead" d="M750 62 L750 40 L940 40"/><circle class="dot" cx="750" cy="62" r="3.5"/>
+      <text class="name" x="980" y="28" text-anchor="end">ZR — right trigger</text>
+      <text class="act key alt-name" x="980" y="58" text-anchor="end">Option</text>
+
+      <path class="lead" d="M760 158 L760 214 L940 214"/><circle class="dot" cx="760" cy="158" r="3.5"/>
+      <text class="name" x="980" y="204" text-anchor="end">R — right bumper</text>
+      <text class="act key" x="980" y="236" text-anchor="end">Control</text>
+    </svg>
+    <p class="note">Hold L + ZL together for Shift+Tab.</p>
+  </section>
+
+  <section class="card">
+    <h2>Command mode — hold Home, then press one button</h2>
+    <p class="note">Hold Home for about half a second: the overlay turns into a menu and you can let go. The NEXT button you press sends its shortcut instead of its normal key, and the mode then switches itself off. Tap Home to cancel (it also gives up after 8 seconds). The program also restarts by itself whenever you save a change to its code. Copy and cut are on X (tap, hold) and paste is on the Capture button (tap it), so they aren't in this menu. Names use the labels printed on the controller.</p>
+    <table>
+      <tr><th>Control</th><th>Does</th><th>Shortcut</th></tr>
+      <tr><td>D-pad left</td><td>undo</td><td><span class="tag combo">Cmd+Z</span></td></tr>
+      <tr><td>D-pad right</td><td>redo</td><td><span class="tag combo">Cmd+Shift+Z</span></td></tr>
+      <tr><td>A</td><td>select all</td><td><span class="tag combo">Cmd+A</span></td></tr>
+      <tr><td>B</td><td>save</td><td><span class="tag combo">Cmd+S</span></td></tr>
+      <tr><td>D-pad up</td><td>find</td><td><span class="tag combo">Cmd+F</span></td></tr>
+      <tr><td>D-pad down</td><td>clear</td><td><span class="tag combo">Cmd+K</span></td></tr>
+      <tr><td>+</td><td>Send Ctrl+C to whatever app is in front</td><td><span class="tag mouse">Ctrl+C</span></td></tr>
+      <tr><td>X (top button)</td><td>KILL this program (it exits completely)</td><td><span class="tag combo">quit</span></td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Everything in one list</h2>
+    <table>
+      <tr><th>Control</th><th>Does</th><th>Type</th></tr>
+      <tr><td>Left stick</td><td>Move the mouse</td><td><span class="tag mouse">mouse</span></td></tr>
+      <tr><td>Right stick</td><td>Scroll</td><td><span class="tag mouse">mouse</span></td></tr>
+      <tr><td>D-pad</td><td>Arrow keys</td><td><span class="tag key">keys</span></td></tr>
+      <tr><td>A (right button)</td><td>Left click</td><td><span class="tag mouse">mouse</span></td></tr>
+      <tr><td>B (bottom button)</td><td>Backspace</td><td><span class="tag key">key</span></td></tr>
+      <tr><td>Plus (+)</td><td>Enter</td><td><span class="tag key">key</span></td></tr>
+      <tr><td>Minus (−)</td><td>Voice — Right Ctrl, hold to talk to Whisper Flow</td><td><span class="tag key">key</span></td></tr>
+      <tr><td>L</td><td>Shift</td><td><span class="tag key">key</span></td></tr>
+      <tr><td>R</td><td>Control</td><td><span class="tag key">key</span></td></tr>
+      <tr><td>ZL</td><td>Tab</td><td><span class="tag key">key</span></td></tr>
+      <tr><td>ZR</td><td class="alt-name">Option</td><td><span class="tag key">key</span></td></tr>
+      <tr><td>Capture (picture)</td><td>Tap: paste (⌘V). Hold 0.4 s: ⌘⌃⇧4 screenshot a region to the clipboard</td><td><span class="tag combo">chord</span></td></tr>
+      <tr><td>Home (tap)</td><td>Cycle the on-screen overlay: solid → see-through → hidden</td><td><span class="tag combo">overlay</span></td></tr>
+      <tr><td>Home (hold)</td><td>Command mode — see the previous section</td><td><span class="tag combo">mode</span></td></tr>
+      <tr><td>X (top button)</td><td>Tap: copy. Hold 0.4 s: cut</td><td><span class="tag key">Cmd+C / Cmd+X</span></td></tr>
+      <tr><td>Y (left button)</td><td>Tap: space. Hold 0.4 s: emoji picker</td><td><span class="tag key">space / Ctrl+Cmd+Space</span></td></tr>
+      <tr><td>Left stick click</td><td>On-screen keyboard: D-pad moves the highlight, A types the key, B deletes (hold to repeat), and only another click closes it. Hold L for Shift (capitals, and the number row types its symbols). Space, Enter and Tab stay on the controller. From the command menu, click the stick to switch to the keyboard; from the keyboard, hold Home to switch to the command menu. Controller, commands and keyboard are three separate views</td><td><span class="tag key">keyboard</span></td></tr>
+      <tr><td>Right stick click</td><td>Spotlight (⌘Space)</td><td><span class="tag combo">chord</span></td></tr>
+    </table>
+    <p class="note">This page is hand-written from the tables at the top of <code>gamepad_to_keyboard.py</code>. If you change a mapping there, update it here too.</p>
+  </section>
+</main>
+<script>
+  // ZR is Option on a Mac and Alt on Windows: label it to match this computer.
+  var altName = /Win/i.test(navigator.platform) ? "Alt" : "Option";
+  document.querySelectorAll(".alt-name").forEach(function (el) { el.textContent = altName; });
+</script>
+</body>
+</html>

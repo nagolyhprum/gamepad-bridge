@@ -1,0 +1,6 @@
+pygame>=2.6.1
+pynput>=1.8.2
+pyobjc-framework-Cocoa>=11.1
+pyobjc-framework-Quartz>=11.1
+pyobjc-framework-ApplicationServices>=11.1
+pyobjc-framework-CoreText>=11.1
