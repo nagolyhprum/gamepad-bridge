@@ -52,13 +52,41 @@ def _body_shape(surf, color, dy=0):
     pygame.draw.ellipse(surf, color, (24 * s, (118 + dy) * s, 100 * s, 100 * s))
     pygame.draw.ellipse(surf, color, (236 * s, (118 + dy) * s, 100 * s, 100 * s))
 
+
+def usable_area(point=None):
+    """(left, top, right, bottom) of the usable part of a display, in the same top-left-origin
+    point coordinates as the mouse pointer. It is the display under `point` (the main display
+    if None or if no display contains it), minus the menu bar and the Dock, so the overlay never
+    lands underneath them. Measured live every call, so it follows resolution, Dock size/position
+    and display changes."""
+    try:
+        from AppKit import NSScreen
+        screens = list(NSScreen.screens())
+        main_h = screens[0].frame().size.height   # screens[0] is the one with the menu bar
+
+        def top_left(r):                          # Cocoa is bottom-left origin; flip to top-left
+            return (r.origin.x, main_h - (r.origin.y + r.size.height),
+                    r.origin.x + r.size.width, main_h - r.origin.y)
+
+        chosen = screens[0]
+        if point is not None:
+            for sc in screens:
+                l, t, r, b = top_left(sc.frame())
+                if l <= point[0] < r and t <= point[1] < b:
+                    chosen = sc
+                    break
+        return top_left(chosen.visibleFrame())
+    except Exception:
+        sw, sh = pygame.display.get_desktop_sizes()[0]
+        return (0, 25, sw, sh - 80)               # rough menu bar / Dock allowance
+
 class Overlay:
-    def __init__(self, margin=18, version=""):
+    def __init__(self, margin=28, version=""):
         self.version = version
-        info_w, info_h = pygame.display.get_desktop_sizes()[0]
         import os
-        # bottom-right corner, clear of the Dock
-        os.environ["SDL_VIDEO_WINDOW_POS"] = f"{info_w - W - margin},{info_h - H - 90}"
+        # first position: bottom-right of the usable area (clear of the Dock), padded
+        l, t, r, b = usable_area()
+        os.environ["SDL_VIDEO_WINDOW_POS"] = f"{int(r - W - margin)},{int(b - H - margin)}"
         # created hidden: it only appears once a controller is connected (see set_connected)
         self.screen = pygame.display.set_mode((W, H), pygame.NOFRAME | pygame.HIDDEN)
         pygame.display.set_caption("Gamepad overlay")
@@ -70,12 +98,11 @@ class Overlay:
         self.radius = 18 if "--round-overlay" in sys.argv else 0
         self.mode = "solid"
         self.peeking = False
-        self.corner = "br"          # "br" = bottom-right, "tl" = top-left
         self.margin = margin
         self.last_hop = float("-inf")
         from pygame._sdl2.video import Window
         self.win = Window.from_display_module()
-        self._place()
+        self._place(None)
         pygame.font.init()
         self.small = pygame.font.SysFont("helvetica", 11)
         self.bold = pygame.font.SysFont("helvetica", 12, bold=True)
@@ -125,27 +152,35 @@ class Overlay:
         self.mode = self.MODES[(self.MODES.index(self.mode) + 1) % len(self.MODES)]
         self._apply()
 
-    def _place(self):
-        sw, sh = pygame.display.get_desktop_sizes()[0]
-        if self.corner == "br":
-            self.pos = (sw - W - self.margin, sh - H - 90)       # clear of the Dock
+    def _place(self, cursor):
+        """Put the overlay in the corner of the usable screen area that is FARTHEST from the
+        cursor, `margin` points in from the edges (the menu bar and Dock are excluded)."""
+        l, t, r, b = usable_area(cursor)
+        m = self.margin
+        xs = (l + m, max(l + m, r - W - m))
+        ys = (t + m, max(t + m, b - H - m))
+        corners = [(x, y) for x in xs for y in ys]
+        if cursor is None:
+            self.pos = (xs[1], ys[1])                          # bottom-right to start
         else:
-            self.pos = (self.margin, 40)                         # clear of the menu bar
+            def dist2(c):                                      # distance from cursor to overlay centre
+                return (c[0] + W / 2 - cursor[0]) ** 2 + (c[1] + H / 2 - cursor[1]) ** 2
+            self.pos = max(corners, key=dist2)
+        self.pos = (int(self.pos[0]), int(self.pos[1]))
         self.win.position = self.pos
 
     def update_position(self, cursor):
-        """Jump to the opposite corner when the cursor comes near the overlay."""
+        """Hop to the corner farthest from the cursor when the cursor comes near the overlay."""
         import time
         if not (self.visible or self.peeking):
             return
         now = time.perf_counter()
         x, y = self.pos
-        near = 50
+        near = 60
         inside = (x - near <= cursor[0] <= x + W + near) and (y - near <= cursor[1] <= y + H + near)
         if inside and now - self.last_hop > 0.6:
-            self.corner = "tl" if self.corner == "br" else "br"
             self.last_hop = now
-            self._place()
+            self._place(cursor)
         if now - getattr(self, "_raised", 0) > 1.0:  # keep it above windows that get raised later
             self._raised = now
             try:

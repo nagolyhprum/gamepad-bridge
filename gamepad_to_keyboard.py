@@ -50,6 +50,7 @@ import time
 # 0.1.1  consistent lowercase button labels
 # 0.2.0  long-hold bksp sends Escape (backspace now fires on release)
 # 0.5.0  Capture: tap = paste, hold = screenshot (swapped)
+# 0.7.2  overlay: measures the usable screen (minus menu bar and Dock) and hops to the corner farthest from the cursor, with padding
 # 0.7.1  keyboard: removed @ (shift+2), added ' ; / with shifted partners " : ?, and . shares with ,
 # 0.7.0  keyboard: B deletes (hold repeats), only a left-stick click closes it; mouse clamps to the screen edges;
 #        PlayStation touchpad / Xbox Share count as Capture
@@ -66,7 +67,7 @@ import time
 # 0.3.1  hold ZL while holding L (shift) = Cmd+Shift+Space
 # 0.3.0  hold ZL = Cmd+Tab app switcher (tap Tab now fires on release)
 # 0.2.1  command menu stays up until a combo or Home (no timeout)
-VERSION = "0.7.1"
+VERSION = "0.7.2"
 
 # Must be set before pygame is imported / initialised.
 os.environ["SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS"] = "1"  # keep reading when unfocused
