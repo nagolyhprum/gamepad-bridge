@@ -4,6 +4,7 @@
 #   Option A (from a clone):   ./install.sh
 #   Option B (one line):       curl -fsSL https://raw.githubusercontent.com/nagolyhprum/gamepad-bridge/main/install.sh | bash
 #
+# Pass --no-autostart to skip start-at-login (via curl: ... | bash -s -- --no-autostart).
 # It checks prerequisites, creates a private Python environment, installs the
 # dependencies, and builds "Gamepad Bridge.app" into ~/Applications.
 set -euo pipefail
@@ -66,6 +67,12 @@ say "Installing dependencies (this can take a minute)..."
 say "Building the app..."
 /bin/zsh ./build_app.sh
 
+# 6. Start at login (skip with: ./install.sh --no-autostart).
+if [[ " $* " != *" --no-autostart "* ]]; then
+  say "Enabling start at login..."
+  bash ./autostart.sh on
+fi
+
 cat <<MSG
 
 Installed: ~/Applications/Gamepad Bridge.app
@@ -75,5 +82,6 @@ First launch - grant permissions in System Settings > Privacy & Security:
   - Input Monitoring   (lets it read your game pad)
 Add "Gamepad Bridge" to both lists, then reopen the app.
 
+It will open automatically at login. Turn that off with: ./autostart.sh off
 To update later, re-run this installer. To remove it: ./uninstall.sh
 MSG

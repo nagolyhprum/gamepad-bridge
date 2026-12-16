@@ -24,6 +24,18 @@ This creates a private Python environment, installs the dependencies, and builds
 
 In **System Settings > Privacy & Security**, add *Gamepad Bridge* to **Accessibility** and **Input Monitoring**, then reopen the app. Without these, macOS ignores the synthetic input.
 
+### Start at login
+
+The installer makes the app open automatically at login (a per-user LaunchAgent, no admin rights). Manage it with:
+
+```bash
+./autostart.sh off     # disable
+./autostart.sh on      # enable again
+./autostart.sh status
+```
+
+Skip it at install time with `./install.sh --no-autostart`.
+
 ### Update / uninstall
 
 Re-run the installer to update. Remove with `./uninstall.sh`.
