@@ -38,7 +38,7 @@ Skip it at install time with `./install.sh --no-autostart`.
 
 ### Update / uninstall
 
-Re-run the installer to update. Remove with `./uninstall.sh`.
+Re-run the installer to update. Remove with `./uninstall.sh`, which stops the app, turns off start-at-login, revokes its Accessibility / Input Monitoring permissions and deletes the app.
 
 ## Run from source (development)
 
